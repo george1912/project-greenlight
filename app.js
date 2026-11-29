@@ -54,6 +54,8 @@ function renderHome() {
     </section>
     <section class="study-library" aria-labelledby="library-title">
       <div class="section-heading"><h2 id="library-title">Your Study Shelf</h2></div>
+      <section class="home-course-group" aria-labelledby="home-med-title">
+      <h3 id="home-med-title" class="home-course-label">Med-Surg</h3>
       <a class="exam-card" href="#/final">
         <div class="window-bar"><span><span class="window-icon" aria-hidden="true">▤</span> NRBS 4210 · ADULT HEALTH III</span><span aria-hidden="true">↗</span></div>
         <div class="exam-card-body">
@@ -61,6 +63,9 @@ function renderHome() {
           <span class="open-guide">Open exam overview <span aria-hidden="true">→</span></span>
         </div>
       </a>
+      </section>
+      <section class="home-course-group" aria-labelledby="home-ob-title">
+      <h3 id="home-ob-title" class="home-course-label">OB / GYN</h3>
       <a class="exam-card" href="#/ob-final">
         <div class="window-bar"><span>NRBS 3410 · OB/GYN NURSING</span></div>
         <div class="exam-card-body">
@@ -69,6 +74,7 @@ function renderHome() {
         </div>
       </a>
       ${typeof OBSkills!=='undefined'?OBSkills.entry():''}
+      </section>
       <div class="future-space"><span class="pixel-plus" aria-hidden="true">+</span><div><h3>Room for what’s next.</h3></div></div>
     </section>`;
 }

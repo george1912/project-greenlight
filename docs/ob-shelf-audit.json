@@ -1,0 +1,11 @@
+{
+  "reviewedOn": "2026-11-29",
+  "scope": "Group the homepage shelf into Med-Surg and OB/GYN; retain the standalone OB essentials entry within the OB group.",
+  "uiChanges": [
+    {
+      "path": "app.js",
+      "beforeSha256": "5adb3afdd84f5ca6e5f4234c5d3be28c2a8791d931df71c159bf9eb4e93ea55d",
+      "afterSha256": "3ad1aea02aaa342b85c243eceef9499fc07dc49aaee0ec8f79f83d53966ca869"
+    }
+  ]
+}
