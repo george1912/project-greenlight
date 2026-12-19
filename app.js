@@ -75,6 +75,13 @@ function renderHome() {
       </a>
       ${typeof OBSkills!=='undefined'?OBSkills.entry():''}
       </section>
+      <section class="home-course-group" aria-labelledby="home-pharm-title">
+      <h3 id="home-pharm-title" class="home-course-label">Pharmacology</h3>
+      <a class="exam-card" href="#/pharm">
+        <div class="window-bar"><span>NRBS 3260 · PHARMACOLOGY</span></div>
+        <div class="exam-card-body"><div><span class="tag">COURSE MATERIALS</span><h3>Pharmacology</h3><p>Weekly materials, medication concepts and nursing safety.</p><div class="card-scope">WEEKLY NOTES · PRACTICE · REVIEW</div></div><span class="open-guide">Open pharmacology <span aria-hidden="true">→</span></span></div>
+      </a>
+      </section>
       <div class="future-space"><span class="pixel-plus" aria-hidden="true">+</span><div><h3>Room for what’s next.</h3></div></div>
     </section>`;
 }
@@ -249,7 +256,8 @@ function render(focus = false) {
   disposePoster(); disposePoster = () => {};
   disposeSectionQuizzes(); disposeSectionQuizzes = () => {};
   disposeFocusedReview(); disposeFocusedReview = () => {};
-  if (typeof OBSkills !== 'undefined' && OBSkills.render(route)) { /* General OB skills have their own routes. */ }
+  if (typeof PharmStudy !== 'undefined' && PharmStudy.render(route)) { /* Pharmacology has its own routes. */ }
+  else if (typeof OBSkills !== 'undefined' && OBSkills.render(route)) { /* General OB skills have their own routes. */ }
   else if (typeof OBStudy !== 'undefined' && OBStudy.render(route)) { /* OB pages share the site shell. */ }
   else if (route === '#/final/study-guide') renderStudyGuide();
   else if (route === '#/final/focused-review') renderFocusedReview();

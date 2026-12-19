@@ -1,0 +1,10 @@
+{
+  "scope": "Pharmacology local draft: add a separate course shelf card and route dispatch; original course routes and materials preserved.",
+  "uiChanges": [
+    {
+      "path": "app.js",
+      "beforeSha256": "3ad1aea02aaa342b85c243eceef9499fc07dc49aaee0ec8f79f83d53966ca869",
+      "afterSha256": "6195b056a29fc99e88f53e58959ad24992fbee8248a4aef3c7621dead4c1425e"
+    }
+  ]
+}

@@ -1,3 +1,8 @@
 .DS_Store
 tmp/
 node_modules/
+
+# Local course sources and original intake archives (not website assets)
+private-materials/
+3260_Intro_Pharma.zip
+pharm-preview.html

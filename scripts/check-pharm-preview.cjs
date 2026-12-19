@@ -1,0 +1,13 @@
+/* Pharmacology shell and Week 1 draft checks. */
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),read=f=>fs.readFileSync(path.join(root,f),'utf8');
+const main={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[],focus(){}};
+const ctx={URL,console,document:{querySelector:()=>main,title:''},location:{hash:'#/'},window:{addEventListener(){},scrollTo(){}},PresentationViewer:{mount:()=>()=>{}}};vm.createContext(ctx);
+const html=read('index.html');for(const m of html.matchAll(/<script src="([^?]+)\?[^\"]+" defer><\/script>/g))if(!['viewer.js','analytics.js'].includes(m[1]))vm.runInContext(read(m[1]),ctx,{filename:m[1]});
+const render=route=>{ctx.location.hash=route;vm.runInContext('render()',ctx);return main.innerHTML;};
+const home=render('#/');assert(home.includes('href="#/final"')&&home.includes('href="#/ob-final"')&&home.includes('href="#/pharm"'));
+const overview=render('#/pharm');assert.equal((overview.match(/class="pharm-week-card"/g)||[]).length,16);let last=-1;for(let n=1;n<=16;n++){let i=overview.indexOf(`WEEK ${n}</span>`);assert(i>last,`Week ${n} appears in order`);last=i;}assert(overview.includes('Fall 2025')&&overview.includes('Weeks 1–8')&&overview.includes('Weeks 9–14'));
+const week1=render('#/pharm/week-1');assert(week1.includes('REVIEW DRAFT')&&week1.includes('Follow the medication'));assert.equal((week1.match(/class="practice"/g)||[]).length,12);assert.equal((week1.match(/class="visual /g)||[]).length,3);assert(week1.indexOf('Presentations &amp; handouts')<week1.indexOf('Week 1, at a glance'));assert(!week1.includes('private-materials/'));
+for(let n=2;n<=16;n++){const page=render(`#/pharm/week-${n}`);assert(page.includes('href="#/pharm"'));assert(page.includes(n===14?'Holiday':'Coming soon'));}
+assert(render('#/pharm/week-17').includes('page hasn’t been added'));assert(render('#/final').includes('Med-Surg'));assert(render('#/ob-final').includes('OB'));
+console.log('Passed: separate course card, 16 ordered weeks, draft Week 1, visual aids, 12 embedded checks, placeholders, routes and other-course navigation.');

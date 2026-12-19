@@ -1,0 +1,26 @@
+/* Standalone course routes. Week 1 content may be supplied by PharmWeek1. */
+const PharmStudy = (() => {
+  const root='#/pharm',overview={label:'Pharmacology',url:root};
+  const url=week=>`${root}/week-${week.number}`;
+  function overviewPage(){
+    document.title='Pharmacology · Project Green Light';
+    main.innerHTML=`${courseBreadcrumb('Pharmacology',{overview,isOverview:true,backLabel:'Back to study shelf'})}
+      <section class="hero exam-hero"><p class="eyebrow">${escapeHTML(pharmCourse.code)} / COURSE MATERIALS</p><h1>Pharmacology<span>.</span></h1><p class="hero-copy">Explore medications, nursing care and safe administration one week at a time.</p><p class="pharm-syllabus-note">Organized from the supplied Fall 2025 syllabus. Review ranges reflect that syllabus.</p></section>
+      <section class="pharm-weeks" aria-labelledby="pharm-weeks-title"><div class="section-heading"><h2 id="pharm-weeks-title">Weekly material</h2></div><p>Choose a week to see its course topics and available study notes.</p><div class="pharm-week-grid">${pharmCourse.weeks.map(week=>`<a class="pharm-week-card" href="${url(week)}"><span>WEEK ${week.number}</span><strong>${escapeHTML(week.title)}</strong><small>${week.status==='holiday'?'Holiday':week.number===1?'Study notes · draft':'Notes coming soon'}</small></a>`).join('')}</div></section>
+      <section class="pharm-exams" aria-labelledby="pharm-exams-title"><h2 id="pharm-exams-title">Exam review</h2><p>For the Fall 2025 syllabus, the midterm reviews Weeks 1–8 and the final reviews Weeks 9–14. These are historical syllabus ranges; review guides are being prepared.</p><div><a href="${root}/week-8">Week 8 · Midterm</a><a href="${root}/week-16">Week 16 · Final</a></div></section>`;
+  }
+  function weekPage(week){
+    if(week.number===1 && typeof PharmWeek1!=='undefined' && typeof PharmWeek1.render==='function'){PharmWeek1.render();return;}
+    document.title=`Week ${week.number} · Pharmacology · Project Green Light`;
+    const message=week.status==='holiday'?'The Fall 2025 syllabus lists this week as a holiday.':'Study notes and materials for this week are being prepared.';
+    main.innerHTML=`${courseBreadcrumb(`Week ${week.number}`,{overview,backLabel:'All pharmacology weeks'})}<section class="hero exam-hero"><p class="eyebrow">PHARMACOLOGY / WEEK ${String(week.number).padStart(2,'0')}</p><h1>${escapeHTML(week.title)}</h1>${week.note?`<p class="pharm-syllabus-note">${escapeHTML(week.note)}</p>`:''}</section><section class="pharm-empty" aria-label="Week status"><h2>${week.status==='holiday'?'Holiday':'Coming soon'}</h2><p>${escapeHTML(message)}</p></section><nav class="guide-bottom"><a class="text-link" href="${root}">All pharmacology weeks</a></nav>`;
+  }
+  function render(route){
+    if(route===root){overviewPage();return true;}
+    const match=route.match(/^#\/pharm\/week-(\d+)$/);
+    const week=match&&pharmCourse.weeks.find(item=>item.number===Number(match[1]));
+    if(!week)return false;
+    weekPage(week);return true;
+  }
+  return {render};
+})();
