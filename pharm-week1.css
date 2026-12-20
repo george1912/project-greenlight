@@ -66,3 +66,13 @@
 /* Allow long topic names and introductory text to wrap on very narrow phones. */
 .pharm-pilot .topic > summary h3 { min-width: 0; overflow-wrap: anywhere; }
 .pharm-pilot .section-heading p { overflow-wrap: anywhere; }
+
+.pharm-pilot .topic-body .pharm-video { margin: 24px 0; border: 1px solid #9ab49c; background: #f7fbf5; }
+.pharm-pilot .topic-body .pharm-video > summary { display: flex; justify-content: space-between; gap: 12px; min-height: 48px; padding: 12px 16px; background: #e7f1e4; border: 0; font: 700 16px/1.4 system-ui, sans-serif; }
+.pharm-pilot .topic-body .pharm-video > summary span { color: #526b58; font-size: 13px; white-space: nowrap; }
+.pharm-pilot .pharm-video-body { padding: 16px; overflow-wrap: anywhere; }
+.pharm-pilot .pharm-video-body h4 { margin: 0; font-size: 19px; }
+.pharm-pilot .pharm-video-by, .pharm-pilot .pharm-video-note { color: #415f49; font-size: 14px; }
+.pharm-pilot .pharm-video-body button { min-height: 44px; padding: 10px 14px; border: 0; background: #325a3c; color: white; font: inherit; cursor: pointer; }
+.pharm-pilot .pharm-video-frame iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; margin: 14px 0; background: #202820; }
+.pharm-pilot .pharm-video-status:empty { display: none; }
