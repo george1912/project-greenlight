@@ -1,3 +1,68 @@
 .pharm-pilot .pharm-draft-label{display:inline-block;margin:24px 0 0;padding:8px 10px;background:#f5e9c8;font-size:11px;letter-spacing:.08em;font-weight:700}.pharm-pilot .infographic{background:#dcebd3;border:1px solid #8ca888;padding:25px;box-shadow:4px 4px #c4d4c0}.pharm-pilot .infographic h2,.pharm-pilot .section-heading h2{font-size:30px;margin:8px 0 14px}.pharm-pilot .infographic p{margin:10px 0}.pharm-pilot .adme{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:22px 0;padding:0;gap:10px}.pharm-pilot .adme li{display:grid;gap:8px;padding:16px;background:#f9fbf4;border:1px solid #b2c5ac}.pharm-pilot .adme b{font:700 30px Georgia,serif;color:var(--green)}.pharm-pilot .adme span{font-size:14px;overflow-wrap:anywhere}.pharm-pilot .tiny,.pharm-pilot .citation{font-size:12px;color:#586c5d}.pharm-pilot .presentations,.pharm-pilot .topic{margin-top:16px;border:1px solid #94a394;background:#fffdf7}.pharm-pilot .presentations summary,.pharm-pilot .topic summary{cursor:pointer;min-height:60px;display:flex;align-items:center;gap:14px;padding:18px;list-style:none;font-weight:700}.pharm-pilot .presentations summary::-webkit-details-marker,.pharm-pilot .topic summary::-webkit-details-marker{display:none}.pharm-pilot .presentations summary span{margin-left:auto;font-size:12px;color:#617267;font-weight:400}.pharm-pilot .presentations>ul,.pharm-pilot .presentations>p{margin:0 20px 18px}.pharm-pilot .section-heading{margin:42px 0 20px}.pharm-pilot .topic summary h3{margin:0;font:400 23px Georgia,serif;flex:1}.pharm-pilot .topic[open] summary{background:#f5edce;border-bottom:1px solid #a4b2a1}.pharm-pilot .number{color:#728674;font:20px Georgia,serif}.pharm-pilot .plus{font-size:26px;color:var(--green)}.pharm-pilot .topic[open] .plus{transform:rotate(45deg)}.pharm-pilot .topic-body{padding:18px 24px 25px;line-height:1.7;font-size:16px}.pharm-pilot .topic-body li{margin-bottom:14px}.pharm-pilot .topic-body strong{color:#1d4b2d}.pharm-pilot .practice{margin-top:25px;padding:20px;background:#edf3e9;border-left:3px solid #59815e}.pharm-pilot fieldset{border:0;padding:0;margin:0}.pharm-pilot legend{font-weight:700;color:#325a3c}.pharm-pilot .option{display:flex;gap:8px;align-items:flex-start;min-height:44px;padding:8px;cursor:pointer}.pharm-pilot .option input{margin-top:6px}.pharm-pilot .practice button{min-height:44px;padding:10px 16px;border:0;background:#325a3c;color:white;font:inherit;cursor:pointer}.pharm-pilot .result:not(:empty){padding:12px;background:#fffdf7}.pharm-pilot .visual{margin:25px 0;padding:18px;background:#f6f9f1;border:1px solid #b6c8b2}.pharm-pilot .visual figcaption{font-weight:700;color:#325a3c;margin-bottom:12px}.pharm-pilot .visual p{margin:8px 0}.pharm-pilot .compare>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pharm-pilot .compare>div p,.pharm-pilot .math span{padding:12px;background:white;border:1px solid #d3dfce}.pharm-pilot .visual small{font-size:12px;color:#5e7062}.pharm-pilot .safety ol{display:flex;gap:10px;flex-wrap:wrap;padding-left:26px}.pharm-pilot .safety li{padding:8px;background:#fff;margin:0;flex:1 1 160px}.pharm-pilot .math>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pharm-pilot .math>div>span:nth-child(even){border:0;background:none;padding:0;font-size:22px}.pharm-pilot .math>p,.pharm-pilot .safety>p{font-size:13px;color:#5e7062}.pharm-pilot .gaps{margin-top:40px;padding:22px;background:#f4ebd6;border-left:4px solid #ad8351;line-height:1.6}.pharm-pilot .gaps h2{font-size:24px}.pharm-pilot button:focus-visible,.pharm-pilot summary:focus-visible,.pharm-pilot input:focus-visible{outline:3px solid #ad713d;outline-offset:3px}@media(max-width:600px){.pharm-pilot .infographic{padding:18px}.pharm-pilot .adme,.pharm-pilot .compare>div{grid-template-columns:repeat(2,minmax(0,1fr))}.pharm-pilot .compare>div{grid-template-columns:1fr}.pharm-pilot .topic-body{padding:16px}.pharm-pilot .topic-body ul{padding-left:21px}.pharm-pilot .visual{padding:14px}.pharm-pilot .math span{padding:8px}.pharm-pilot .presentations summary{flex-wrap:wrap}.pharm-pilot .presentations summary span{margin-left:0;width:100%}}
 
 .pharm-local-media{margin-top:16px;padding:0 18px 18px;border:1px solid #a58c62;background:#f9f3e5}.pharm-local-media summary{cursor:pointer;min-height:60px;padding:18px 0;font-weight:700}.pharm-local-media p{font-size:14px;line-height:1.5}.pharm-local-media h3{font-size:17px;margin:18px 0 10px}.pharm-local-media video,.pharm-local-media audio{display:block;width:100%;max-width:680px}.pharm-local-media video{background:#222}.pharm-local-media summary:focus-visible{outline:3px solid #ad713d;outline-offset:3px}
+
+/* pv-visuals-v3 — Project Green Light pharm Week 1 visuals, FINAL v3 2026-12-19.
+   LOAD ORDER (required): AFTER styles.css and AFTER pharm-week1.css. The apply script
+   appends this file to the end of pharm-week1.css, which satisfies this. If kept as a
+   separate file, its <link> must come after pharm-week1.css.
+   Contrast, calculated 2026-12-19 for the actual pairs used below (WCAG relative luminance):
+   #192b25 on #f6f9f1 13.96:1 · #192b25 on #fffefa 14.72:1 · #192b25 on #edf3e9 13.16:1
+   #192b25 on #faf3d5 13.33:1 · #325a3c on #f6f9f1 7.41:1 · #245644 on #fffefa 8.36:1
+   #43544a on #f6f9f1 7.58:1. All text passes AA. Focus outline #ad713d on #f6f9f1 = 3.79:1
+   (non-text, needs 3:1). No animation/transitions, so prefers-reduced-motion needs no
+   override. Meaning never by color alone: bars carry text values. */
+.pharm-pilot .topic-body .pv{margin:25px 0;padding:18px;background:#f6f9f1;border:1px solid #b6c8b2;color:var(--ink,#192b25);font-size:16px;line-height:1.55}
+.pharm-pilot .topic-body .pv figcaption{margin:0 0 6px}
+.pharm-pilot .topic-body .pv h4,.pharm-pilot .topic-body .pv h5{font-family:var(--body,system-ui,sans-serif);font-weight:700;line-height:1.3;text-transform:none;letter-spacing:0}
+.pharm-pilot .topic-body .pv h4{margin:0;font-size:18px;color:#325a3c}
+.pharm-pilot .topic-body .pv h5{margin:0 0 8px;font-size:15px;color:var(--green,#245644)}
+.pharm-pilot .topic-body .pv .pv-sub{margin:0 0 14px;font-size:14px;color:#43544a}
+.pharm-pilot .topic-body .pv-grid,.pharm-pilot .topic-body .pv-rights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pharm-pilot .topic-body .pv-card{background:var(--white,#fffefa);border:1px solid #d3dfce;padding:14px;min-width:0}
+.pharm-pilot .topic-body .pv-card-wide{margin-top:12px}
+.pharm-pilot .topic-body .pv-card p{margin:6px 0}
+.pharm-pilot .topic-body .pv .pv-ask{font-weight:700}
+.pharm-pilot .topic-body .pv .pv-note{font-size:14px;color:#43544a;margin:14px 0 0}
+.pharm-pilot .topic-body .pv dl{margin:0}
+.pharm-pilot .topic-body .pv dt{font-weight:700;margin-top:10px}
+.pharm-pilot .topic-body .pv dt:first-child{margin-top:0}
+.pharm-pilot .topic-body .pv dd{margin:2px 0 0}
+.pharm-pilot .topic-body .pv-rights ol{margin:0;padding-left:22px}
+.pharm-pilot .topic-body .pv li{margin-bottom:6px}
+.pharm-pilot .topic-body .pv-stop{margin:14px 0 0;padding:12px 14px;background:var(--yellow,#faf3d5);border:1px solid #ad8351;font-weight:700}
+.pharm-pilot .topic-body .pv details{margin-top:16px;background:#edf3e9;border-left:3px solid #59815e;padding:12px 14px}
+/* M1: site .pharm-pilot .topic summary / .topic[open] summary would otherwise hijack the
+   nested retrieval summary (flex, 60px, 18px padding, cream open background). */
+.pharm-pilot .topic-body .pv details>summary{display:block;position:relative;min-height:44px;padding:6px 0 6px 22px;background:none;border:0;list-style:none;cursor:pointer;font-weight:700}
+.pharm-pilot .topic-body .pv details>summary::-webkit-details-marker{display:none}
+.pharm-pilot .topic-body .pv details>summary::marker{content:""}
+.pharm-pilot .topic-body .pv details>summary::before{content:"\25B8";position:absolute;left:0;top:6px}
+.pharm-pilot .topic-body .pv details[open]>summary::before{transform:rotate(90deg)}
+.pharm-pilot .topic-body .pv details>summary:focus-visible{outline:3px solid #ad713d;outline-offset:3px}
+.pharm-pilot .topic-body .pv .pv-answer{margin:10px 0 0}
+/* M2: neutralize .topic-body li margin (14px) and mobile ul padding-left (21px). */
+.pharm-pilot .topic-body .pv .pv-bars{list-style:none;margin:0;padding:0}
+.pharm-pilot .topic-body .pv .pv-bars li{display:grid;grid-template-columns:minmax(0,13ch) minmax(0,1fr);gap:10px;align-items:center;margin:0 0 8px;padding:0}
+.pharm-pilot .topic-body .pv .pv-row{display:flex;align-items:center;gap:8px;min-width:0}
+.pharm-pilot .topic-body .pv .pv-track{flex:1 1 auto;min-width:0}
+.pharm-pilot .topic-body .pv .pv-val{flex:0 0 8ch}
+.pharm-pilot .topic-body .pv .pv-bar{display:block;justify-self:start;height:20px;background:var(--green,#245644);border:1px solid var(--ink,#192b25);min-width:3px}
+.pharm-pilot .topic-body .pv .pv-val{font-weight:700;text-align:right}
+@media(max-width:600px){
+ .pharm-pilot .topic-body .pv{padding:14px}
+ .pharm-pilot .topic-body .pv-grid,.pharm-pilot .topic-body .pv-rights{grid-template-columns:minmax(0,1fr)}
+ /* label takes a full row, then bar + value — bars stay legible at 320px */
+ .pharm-pilot .topic-body .pv .pv-bars li{display:block;font-size:14px;margin-bottom:12px}
+ .pharm-pilot .topic-body .pv .pv-bars .pv-lab{display:block;margin-bottom:4px}
+ .pharm-pilot .topic-body .pv .pv-val{flex:0 0 64px}
+}
+@media print{
+ .pharm-pilot .topic-body .pv,.pharm-pilot .topic-body .pv-card{break-inside:avoid}
+ .pharm-pilot .topic-body .pv .pv-bar,.pharm-pilot .topic-body .pv-stop{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ /* closed <details> answers are screen-only in most browsers; values/text still print */
+}
+
+/* Allow long topic names and introductory text to wrap on very narrow phones. */
+.pharm-pilot .topic > summary h3 { min-width: 0; overflow-wrap: anywhere; }
+.pharm-pilot .section-heading p { overflow-wrap: anywhere; }
