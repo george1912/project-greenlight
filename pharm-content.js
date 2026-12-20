@@ -20,3 +20,11 @@ const pharmCourse = {
     {number:16,title:'Final exam',note:'The Fall 2025 syllabus lists Weeks 9–14 for final review.'}
   ]
 };
+
+// Supplemental videos are added here only after source and content review.
+const pharmVideos = [
+  {week:2,id:'6E-apx-b4eU',title:'Pediatric Safe Dosage Calculation',creator:'RegisteredNurseRN',duration:'3:49',description:'Work through a weight-based safe-dose range and compare it with an example order.',note:'This is a fictional calculation exercise, not a dosing recommendation. Use the specific medication reference, prescribed plan and course rounding rules.'},
+  {week:5,id:'UNBHDOLf-TA',title:'Corticosteroids, Leukotriene Antagonists & Antitussives',creator:'Level Up RN',duration:'5:30',description:'A concise overview of respiratory medication classes and patient teaching.',note:'The video does not discuss the FDA boxed warning for serious mental health effects with montelukast. Inhaler timing and other directions depend on the specific product and care plan.',noteUrl:'https://www.fda.gov/drugs/drug-safety-communications/fda-requires-boxed-warning-about-serious-mental-health-side-effects-asthma-and-allergy-drug'},
+  {week:7,id:'eknCAJ0ik8c',title:'Laxatives: Gastrointestinal Pharmacology',creator:'Level Up RN',duration:'6:12',description:'Compare stool softeners and bulk-forming, stimulant and osmotic laxatives.',note:'Fluid advice and medication precautions depend on the patient and product. Magnesium-containing laxatives need particular care when kidney function is impaired.'},
+  {week:7,id:'_vFU5Q_4tRo',title:'Calculating Intake & Output',creator:'Level Up RN',duration:'5:53',description:'Follow a worked example of oral and IV intake, output and fluid balance.',note:'The video uses 30 mL per fluid ounce as a study approximation and counts ice chips at half their measured volume; follow your course or facility method.'}
+];
