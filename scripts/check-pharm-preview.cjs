@@ -11,8 +11,13 @@ const week1=render('#/pharm/week-1');assert(week1.includes('REVIEW DRAFT')&&week
 assert.equal((week1.match(/class="pharm-video"/g)||[]).length,2);
 for(const [topic,id] of [[3,'XlEGpphUtZk'],[5,'TqVrR69Swr0']]){const segment=week1.slice(week1.indexOf(`id="topic-${topic}"`),week1.indexOf(`id="topic-${topic+1}"`));assert(segment.includes(`data-id="${id}"`));assert(segment.includes(`https://www.youtube.com/watch?v=${id}`));assert(!segment.includes('<iframe'));}
 for(let n=2;n<=16;n++){const page=render(`#/pharm/week-${n}`);assert(page.includes('href="#/pharm"'));assert(page.includes(n===14?'Holiday':'Coming soon'));}
+const foundation=vm.runInContext('pharmFoundation',ctx);const topicIds=new Set();
+for(const week of foundation.weeks){for(const topic of week.topics){assert(!topicIds.has(topic.id),'Concept IDs are unique');topicIds.add(topic.id);assert.deepEqual(Object.keys(topic.slots).sort(),['mnemonic','practice-question','quick-tip','study-guide','video','visual']);if(week.week!==1){const page=render(`#/pharm/week-${week.week}`);assert(page.includes(`id="${topic.id}"`));assert(page.includes(topic.title.replace(/&/g,'&amp;')));}}}
+assert.equal(topicIds.size,75);assert(!render('#/pharm/week-14').includes('pharm-concepts'));
+assert(read('.github/workflows/pages.yml').includes('cp pharm-foundation-data.js _site/'));
+const week2=render('#/pharm/week-2');assert.equal((week2.match(/class="pharm-concept-notes"/g)||[]).length,5);assert(week2.includes('These initial notes are a draft'));assert(week2.includes('Lifespan slides 21–23'));
 const videos=vm.runInContext('pharmVideos',ctx);assert.equal(videos.length,4);
-for(const video of videos){assert(/^[\w-]{11}$/.test(video.id));const page=render(`#/pharm/week-${video.week}`);assert(page.includes(`data-id="${video.id}"`));assert(page.includes(`https://www.youtube.com/watch?v=${video.id}`));assert(page.includes('Study notes for this week are being prepared.'));assert(!page.includes('<iframe'));}
+for(const video of videos){assert(/^[\w-]{11}$/.test(video.id));const page=render(`#/pharm/week-${video.week}`);assert(page.includes(`data-id="${video.id}"`));assert(page.includes(`https://www.youtube.com/watch?v=${video.id}`));assert(page.includes('being prepared.'));assert(!page.includes('<iframe'));}
 assert(!render('#/pharm/week-14').includes('pharm-week-videos'));assert(!render('#/pharm/week-3').includes('pharm-week-videos'));
 assert(render('#/pharm/week-17').includes('page hasn’t been added'));assert(render('#/final').includes('Med-Surg'));assert(render('#/ob-final').includes('OB'));
 console.log('Passed: separate course card, 16 ordered weeks, draft Week 1, visual aids, 12 embedded checks, placeholders, routes and other-course navigation.');

@@ -40,6 +40,7 @@ jobs:
           cp ob-note-review-data.js ob-note-review.js ob-note-review.css ob-question-notes.js _site/
           cp ob-skills-data.js ob-skills.js ob-skills.css _site/
           cp pharm-content.js pharm-week1.js pharm.js pharm.css pharm-week1.css _site/
+          cp pharm-foundation-data.js _site/
           node scripts/prepare-study-reader.cjs _site
       - name: Check study articles
         run: node scripts/check-study-reader.cjs
